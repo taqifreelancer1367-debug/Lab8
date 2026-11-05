@@ -1,0 +1,62 @@
+﻿@page
+@model Lab8.Pages.Products.CreateModel
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<h1>Add Product</h1>
+
+<form method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Title" class="form-label">Title</label>
+        <input asp-for="Product.Title" class="form-control" />
+        <span asp-validation-for="Product.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Description" class="form-label">Description</label>
+        <!-- Changed to a textarea to accommodate the 500-character limit -->
+        <textarea asp-for="Product.Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Product.Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ImageFile" class="form-label">Product Image</label>
+        <input asp-for="ImageFile" type="file"
+               accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Price" class="form-label">Price</label>
+        <!-- Added step="0.01" to support the decimal data type -->
+        <input asp-for="Product.Price" type="number"
+               min="0" step="0.01" class="form-control" />
+        <span asp-validation-for="Product.Price" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Quantity" class="form-label">Quantity</label>
+        <input asp-for="Product.Quantity" type="number"
+               min="0" class="form-control" />
+        <span asp-validation-for="Product.Quantity" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Status" class="form-label">Status</label>
+        <select asp-for="Product.Status" class="form-select">
+            <option value="Available">Available</option>
+            <option value="Not-Available">Not Available</option>
+        </select>
+        <span asp-validation-for="Product.Status" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Product</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
